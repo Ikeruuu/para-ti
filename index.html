@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, íntimo, pocas palabras.
+   IDEA: un regalo que se abre — corazón cerrado, luego un ramo que florece de noche.
+   PICTURE: ramo en SVG (lirios, hibiscos, tulipanes, hortensias) girando despacio, pétalos cayendo.
+   COLOUR and TYPE: noche azul, rosa + lila + naranja/amarillo; Cormorant Garamond y Caveat para la firma.
+   LAYOUT: una columna centrada pensada para el móvil: ramo arriba, mensaje debajo. */
+:root{color-scheme:dark;--bg:#071027;--ink:#f7eaf1;--soft:#bccbe8;--rose:#ff6b93;--lilac:#b9a1ff;--cream:#fff2e4;--gold:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{background:var(--bg)}
+body{background:radial-gradient(120% 80% at 50% 25%,#1a3a72 0%,#0d1f45 45%,var(--bg) 100%) fixed;color:var(--ink);font:500 18px/1.5 "Cormorant Garamond",Georgia,serif;min-height:100svh;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+.st{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.15;animation:tw var(--d) ease-in-out infinite var(--dl)}
+@keyframes tw{50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+
+<style>
+.intro{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;z-index:5;transition:opacity .9s ease,visibility .9s}
+.open .intro{opacity:0;visibility:hidden}
+.intro h1{font-style:italic;font-weight:600;font-size:clamp(34px,9vw,52px);line-height:1.05;margin:0 0 28px;color:var(--cream);text-wrap:balance}
+.heart{width:140px;height:140px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;animation:beat 1.5s ease-in-out infinite;filter:drop-shadow(0 0 26px #ff6b9399)}
+.heart svg{width:100%;height:100%;display:block}
+.heart:focus-visible{outline:2px dashed var(--gold);outline-offset:10px}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.13)}28%{transform:scale(1)}42%{transform:scale(1.08)}}
+.hint{margin:22px 0 0;color:var(--soft);font-size:18px;font-style:italic;opacity:.8}
+</style>
+<section class="intro" id="intro">
+  <div>
+    <h1>Tengo algo para ti</h1>
+    <button class="heart" id="open" aria-label="Abrir el regalo">
+      <svg viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9dbb"/><stop offset="1" stop-color="#d8406a"/></linearGradient></defs><path fill="url(#hg)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path d="M7 6.2c-1.6.3-2.6 1.6-2.7 3" stroke="#fff" stroke-opacity=".55" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>
+    </button>
+    <p class="hint">Toca el corazón</p>
+  </div>
+</section>
+
+<style>
+.scene{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,4vh,40px) 20px 56px;opacity:0;transition:opacity 1.2s ease .2s}
+.scene[hidden]{display:none}
+.open .scene{opacity:1}
+.bq{width:min(88vw,430px);aspect-ratio:340/422;display:block;overflow:visible;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite;filter:drop-shadow(0 18px 40px #000a)}
+@keyframes sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.fd{animation:fd 1s ease both}
+@keyframes fd{from{opacity:0}}
+.bl{transform-box:fill-box;transform-origin:center;animation:bloom 1.4s cubic-bezier(.2,.9,.3,1.25) both var(--dl)}
+@keyframes bloom{from{transform:scale(0) rotate(-120deg);opacity:0}}
+.sp{transform-box:fill-box;transform-origin:center;animation:spin var(--d) linear infinite var(--dir)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nod{transform-box:fill-box;transform-origin:50% 100%;animation:nod var(--d) ease-in-out infinite alternate}
+@keyframes nod{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.msg{max-width:33rem;text-align:center;margin-top:10px}
+.msg h2{font-style:italic;font-weight:600;font-size:clamp(32px,8vw,46px);line-height:1.05;margin:0 0 16px;color:var(--cream);text-wrap:balance}
+.msg p{font-size:clamp(19px,4.8vw,22px);line-height:1.5;margin:0 0 14px;color:var(--soft);text-wrap:pretty}
+.msg .hi{color:var(--ink);font-style:italic}
+.msg>*{animation:up 1.1s ease both var(--dl)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.sig{font-family:Caveat,cursive;font-size:32px;color:var(--rose);margin:6px 0 0}
+.again{margin-top:26px;min-height:44px;padding:8px 20px;border:1px solid #ffffff2e;border-radius:999px;background:#ffffff0d;color:var(--soft);font-size:17px;font-style:italic;cursor:pointer}
+.again:focus-visible{outline:2px dashed var(--gold);outline-offset:4px}
+.pt{position:fixed;top:-24px;left:var(--l);width:var(--s);height:calc(var(--s)*.72);background:var(--c);border-radius:80% 10% 80% 10%;opacity:.75;pointer-events:none;z-index:3;animation:fall var(--d) linear infinite var(--dl)}
+@keyframes fall{to{transform:translate(var(--x),112vh) rotate(600deg)}}
+.fx{position:fixed;width:var(--s,18px);height:var(--s,18px);pointer-events:none;z-index:9;animation:pop 1.3s ease-out forwards}
+.fx svg{width:100%;height:100%;display:block}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:1}100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(1);opacity:0}}
+</style>
+<main class="scene" id="scene" hidden>
+  <svg class="bq" id="bq" viewBox="30 28 340 422" role="img" aria-label="Un ramo de flores"></svg>
+  <div class="msg">
+    <h2 style="--dl:2.1s">Hola cosa</h2>
+    <p style="--dl:2.6s">Sé que estos días se te están haciendo un poco cuesta arriba.</p>
+    <p style="--dl:3.2s">No puedo quitarte el dolor, pero sí mandarte un ramo que puedes abrir todas las veces que quieras.</p>
+    <p style="--dl:3.8s">Lleva tulipanes naranjas y amarillos, como los de tu abuela.</p>
+    <p style="--dl:4.4s">Así que manta, algo calentito, algo dulce y muchos besitos. Tengo ganas de verte.</p>
+    <p class="hi" style="--dl:5s">Incluso de bajón, sigues siendo lo más bonito de mi vida.</p>
+    <p class="sig" style="--dl:5.6s">— Iker</p>
+    <button class="again" id="again" style="--dl:6.2s">Abrirlo otra vez</button>
+  </div>
+</main>
+
+<script>
+{
+const HP='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* Cielo */
+const sky=document.getElementById('sky');
+sky.innerHTML=Array.from({length:46},()=>`<span class="st" style="left:${rnd(0,100)}%;top:${rnd(0,100)}%;--d:${rnd(2.5,6)}s;--dl:${rnd(0,5)}s"></span>`).join('');
+
+/* Piezas de las flores (centradas en 0,0) */
+const P=(r,k)=>`M0 0C${-k} ${-r*.35} ${-k} ${-r} 0 ${-r}C${k} ${-r} ${k} ${-r*.35} 0 0Z`;
+const ring=(n,r,k,fill,rot=0,st='')=>Array.from({length:n},(_,i)=>`<path d="${P(r,k)}" fill="${fill}" transform="rotate(${rot+i*360/n})" ${st}/>`).join('');
+const SP=(r,k)=>`M0 0C${-k} ${-r*.3} ${-k*.55} ${-r*.8} 0 ${-r}C${k*.55} ${-r*.8} ${k} ${-r*.3} 0 0Z`;
+const TUL={orange:['#ff8a3d','#ffac5e','#c95a17'],yellow:['#ffc93c','#ffdf72','#d89c10']};
+const FLOWERS={
+  /* Lirio: estrella de 6 pétalos blancos con el centro rosado y estambres */
+  lily:r=>Array.from({length:6},(_,i)=>`<path d="${SP(r,r*.34)}" fill="#fff5f8" stroke="#f1cfdb" stroke-width=".8" transform="rotate(${i*60})"/><path d="${SP(r*.6,r*.14)}" fill="#ff86a8" opacity=".75" transform="rotate(${i*60})"/>`).join('')
+    +Array.from({length:6},(_,i)=>{const a=i*60+30,x=Math.sin(a*Math.PI/180)*r*.48,y=-Math.cos(a*Math.PI/180)*r*.48;return `<path d="M0 0L${x} ${y}" stroke="#d7e8b0" stroke-width="1.2"/><ellipse cx="${x}" cy="${y}" rx="${r*.07}" ry="${r*.04}" fill="#c9601f" transform="rotate(${a} ${x} ${y})"/>`}).join('')+`<circle r="${r*.08}" fill="#cfe39a"/>`,
+  /* Hibisco (flor hawaiana): 5 pétalos anchos, centro oscuro y estambre largo */
+  hibiscus:r=>ring(5,r,r*.66,'#ff5a82',0,'stroke="#c9244f" stroke-width="1.2"')+ring(5,r*.55,r*.4,'#ff7d9d',36,'opacity=".55"')+`<circle r="${r*.24}" fill="#9e1239"/><path d="M0 0L${r*.62} ${-r*.5}" stroke="#ffe3a0" stroke-width="${r*.06}" stroke-linecap="round"/>`+Array.from({length:5},(_,i)=>`<circle r="${r*.05}" cx="${r*.62+Math.cos(i*1.26)*r*.07}" cy="${-r*.5+Math.sin(i*1.26)*r*.07}" fill="#ffc93c"/>`).join(''),
+  /* Hortensia: bola de floritas de 4 pétalos en azules y lilas */
+  hydrangea:r=>{let s=`<circle r="${r*.86}" fill="#5b5fb8" opacity=".55"/>`;const c=['#8fa8ff','#b9a1ff','#a9c6ff','#cbb8ff'];
+    for(let i=0;i<16;i++){const d=r*.72*Math.sqrt((i+.5)/16),a=i*2.4,x=Math.cos(a)*d,y=Math.sin(a)*d,f=r*.27;
+      s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${i*23})">${ring(4,f,f*.55,c[i%4],0,'stroke="#6d6fcf" stroke-width=".6"')}<circle r="${f*.14}" fill="#fff2e4"/></g>`;}
+    return s;},
+  /* Tulipán: copa cerrada, naranja o amarillo */
+  tulip:(r,c)=>{const[a,b,d]=TUL[c||'orange'];
+    return `<path d="M0 ${r*.9}C${-r*.95} ${r*.7} ${-r*.85} ${-r*.3} ${-r*.48} ${-r*.92}C${-r*.22} ${-r*.42} ${r*.22} ${-r*.42} ${r*.48} ${-r*.92}C${r*.85} ${-r*.3} ${r*.95} ${r*.7} 0 ${r*.9}Z" fill="${a}" stroke="${d}" stroke-width="1"/><path d="M0 ${r*.9}C${-r*.52} ${r*.6} ${-r*.46} ${-r*.4} 0 ${-r*.98}C${r*.46} ${-r*.4} ${r*.52} ${r*.6} 0 ${r*.9}Z" fill="${b}" stroke="${d}" stroke-width=".8" stroke-opacity=".6"/><path d="M${-r*.12} ${-r*.5}Q${-r*.2} ${r*.1} ${-r*.05} ${r*.6}" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;}
+};
+
+/* EL RAMO — tipo, x, y, tamaño, color (los tulipanes se mecen; el resto gira) */
+const BOUQUET=[
+  ['tulip',150,100,25,'orange'],['lily',204,96,33],['tulip',260,100,25,'yellow'],
+  ['hydrangea',106,168,34],['hibiscus',200,160,38],['hydrangea',296,166,34],
+  ['lily',148,218,30],['hibiscus',254,216,31],
+  ['tulip',94,230,22,'yellow'],['tulip',202,236,22,'orange'],['tulip',308,232,22,'yellow']
+];
+const LAV=[[70,142,-24],[332,138,22],[116,88,-16],[288,88,16]];
+const LEAVES=[[112,250,195],[290,250,-15],[88,196,210],[314,192,-30],[166,86,-120],[236,84,-60]];
+
+const bq=document.getElementById('bq');
+function render(){
+  const stems=[...BOUQUET.map(f=>[f[1],f[2]]),...LAV.map(l=>[l[0],l[1]])].map(([x,y])=>`<path d="M${x} ${y}Q${(x+200)/2} ${(y+380)/2+18} 200 392" stroke="#3c8a66" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('');
+  const leaves=LEAVES.map(([x,y,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a})"><g class="bl" style="--dl:${.2+i*.08}s"><path d="M0 0C10 -15 32 -17 46 -3C32 7 12 9 0 0Z" fill="#3c8a66"/><path d="M2 0Q22 -6 44 -3" stroke="#7cc29e" stroke-width="1" fill="none" opacity=".6"/></g></g>`).join('');
+  const lav=LAV.map(([x,y,a],i)=>`<g transform="translate(${x} ${y}) rotate(${a})"><g class="bl" style="--dl:${.5+i*.1}s">${Array.from({length:9},(_,j)=>`<ellipse cx="${j%2?3.5:-3.5}" cy="${-j*6}" rx="3.2" ry="5" fill="${j%3?'#4f9a76':'#79bf98'}" transform="rotate(${j%2?20:-20} ${j%2?3.5:-3.5} ${-j*6})"/>`).join('')}</g></g>`).join('');
+  const heads=BOUQUET.map(([t,x,y,r,c],i)=>`<g transform="translate(${x} ${y})"><g class="bl" style="--dl:${.4+i*.13}s"><g class="${t==='tulip'?'nod':'sp'}" style="--d:${t==='tulip'?rnd(3.5,5).toFixed(1):rnd(12,22).toFixed(1)}s;--dir:${i%2?'reverse':'normal'}">${FLOWERS[t](r,c)}</g></g></g>`).join('');
+  bq.innerHTML=`<g class="fd"><path d="M86 236L314 236L224 444L176 444Z" fill="#0f2247"/>${stems}</g>${leaves}${lav}${heads}
+  <g class="fd"><path d="M66 268L200 302L334 268L228 446L172 446Z" fill="#1a3466" stroke="#33589a" stroke-width="1.5"/><path d="M200 302L228 446L172 446Z" fill="#000" opacity=".14"/>
+  <g transform="translate(200 352)"><ellipse rx="22" ry="11" cx="-20" transform="rotate(-24)" fill="#ff6b93"/><ellipse rx="22" ry="11" cx="20" transform="rotate(24)" fill="#ff6b93"/><path d="M-4 4L-16 40M4 4L18 38" stroke="#ff6b93" stroke-width="6" stroke-linecap="round"/><circle r="8" fill="#e9507c"/></g></g>`;
+}
+
+/* Pétalos cayendo */
+let petals=false;
+function rain(){
+  if(petals)return;petals=true;
+  const c=['#ff7aa0','#ffb3c8','#b9a1ff','#fff2e4'];
+  document.body.insertAdjacentHTML('beforeend',Array.from({length:18},()=>`<span class="pt" style="--l:${rnd(0,100)}vw;--s:${rnd(9,16)}px;--c:${c[Math.floor(rnd(0,4))]};--d:${rnd(9,17)}s;--dl:${rnd(.5,12)}s;--x:${rnd(-80,80)}px"></span>`).join(''));
+}
+
+/* Corazoncitos */
+function hearts(x,y,n,spread){
+  for(let i=0;i<n;i++){
+    const a=rnd(0,Math.PI*2),d=rnd(spread*.4,spread),el=document.createElement('span');
+    el.className='fx';
+    el.style.cssText=`left:${x}px;top:${y}px;--s:${rnd(12,24)}px;--tx:${Math.cos(a)*d}px;--ty:${Math.sin(a)*d-(n<3?50:0)}px`;
+    el.innerHTML=`<svg viewBox="0 0 24 24"><path fill="${['#ff7aa0','#ffb3c8','#b9a1ff'][i%3]}" d="${HP}"/></svg>`;
+    document.body.appendChild(el);setTimeout(()=>el.remove(),1400);
+  }
+}
+
+const scene=document.getElementById('scene');
+document.getElementById('open').addEventListener('click',e=>{
+  const b=e.currentTarget.getBoundingClientRect();
+  hearts(b.left+b.width/2,b.top+b.height/2,16,160);
+  render();scene.hidden=false;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('open')));
+  rain();window.scrollTo(0,0);
+});
+document.getElementById('again').addEventListener('click',e=>{
+  e.stopPropagation();document.body.classList.remove('open');
+  setTimeout(()=>{scene.hidden=true;window.scrollTo(0,0)},900);
+});
+scene.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;hearts(e.clientX,e.clientY,2,30)});
+}
+</script>
+</body>
